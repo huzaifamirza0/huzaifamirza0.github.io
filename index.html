@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Huzaifa — Flutter & Backend Engineer</title>
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --navy-light: #132236;
+      --navy-card: #1A2D42;
+      --teal: #1D9E75;
+      --teal-light: #25C490;
+      --teal-dim: rgba(29, 158, 117, 0.15);
+      --white: #F0F6FF;
+      --muted: #8899AA;
+      --border: rgba(29, 158, 117, 0.2);
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--navy); color: var(--white); font-family: var(--font); line-height: 1.6; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* CANVAS */
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.4; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 6%; background: rgba(13,27,42,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: all 0.3s; }
+    .nav-logo { font-size: 1.3rem; font-weight: 700; color: var(--teal); letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--teal-light); }
+
+    /* HERO */
+    #hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 90px 8% 0; }
+    .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
+    .hero-text { flex: 1; max-width: 580px; }
+    .hero-tag { display: inline-block; background: var(--teal-dim); border: 1px solid var(--border); color: var(--teal-light); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem; animation: fadeUp 0.6s ease both; }
+    .hero-name { font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -1px; animation: fadeUp 0.7s ease both; }
+    .hero-name span { color: var(--teal); }
+    .hero-role { margin-top: 1rem; font-size: clamp(0.95rem, 1.8vw, 1.15rem); color: var(--muted); animation: fadeUp 0.8s ease both; }
+    .hero-role strong { color: var(--white); }
+    .hero-cta { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; animation: fadeUp 0.9s ease both; }
+    .btn { padding: 0.75rem 1.8rem; border-radius: 0.5rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.25s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-primary { background: var(--teal); color: #fff; border: none; }
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(29,158,117,0.35); }
+    .btn-outline { background: transparent; color: var(--teal-light); border: 1.5px solid var(--teal); }
+    .btn-outline:hover { background: var(--teal-dim); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 2.5rem; margin-top: 3.5rem; flex-wrap: wrap; animation: fadeUp 1s ease both; }
+    .stat-item { text-align: left; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--teal); line-height: 1; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* PHOTO ORBIT */
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      position: relative;
+      width: 380px; height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeUp 0.8s ease both;
+    }
+    /* glow behind photo */
+    .photo-glow {
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(29,158,117,0.35) 0%, transparent 70%);
+      animation: pulse-glow 3s ease-in-out infinite;
+      z-index: 0;
+    }
+    /* rings */
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(29,158,117,0.25);
+    }
+    .ring-1 { width: 260px; height: 260px; border-style: dashed; border-color: rgba(29,158,117,0.35); animation: spin-slow 18s linear infinite; }
+    .ring-2 { width: 310px; height: 310px; border-color: rgba(29,158,117,0.18); animation: spin-slow-rev 24s linear infinite; }
+    .ring-3 { width: 360px; height: 360px; border-style: dashed; border-color: rgba(29,158,117,0.1); animation: spin-slow 35s linear infinite; }
+    /* photo */
+    .hero-photo {
+      position: relative; z-index: 2;
+      width: 210px; height: 210px; border-radius: 50%;
+      object-fit: cover; object-position: center top;
+      border: 3px solid var(--teal);
+      box-shadow: 0 0 0 6px rgba(29,158,117,0.15), 0 20px 60px rgba(0,0,0,0.5);
+    }
+    /* tech icon badges orbiting */
+    .ticon {
+      position: absolute; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: default;
+    }
+    .ticon-badge {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.72rem; font-weight: 600; color: var(--white);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .ticon:hover .ticon-badge { transform: scale(1.12); border-color: var(--teal); }
+    .ticon-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+    /* positions (container 380x380, center 190,190) */
+    .ti-flutter  { top: -8px;  left: 50%; transform: translateX(-50%); animation: icon-float 3.2s ease-in-out infinite; }
+    .ti-dart     { top: 30px;  right: -18px; animation: icon-float 3.8s ease-in-out infinite 0.5s; }
+    .ti-firebase { bottom: 30px; right: -22px; animation: icon-float 3.5s ease-in-out infinite 1s; }
+    .ti-graphql  { bottom: -8px; left: 50%; transform: translateX(-50%); animation: icon-float 4s ease-in-out infinite 0.3s; }
+    .ti-spring   { bottom: 30px; left: -22px; animation: icon-float 3.6s ease-in-out infinite 0.8s; }
+    .ti-docker   { top: 30px; left: -18px; animation: icon-float 3.3s ease-in-out infinite 1.2s; }
+
+    /* KEYFRAMES */
+    @keyframes spin-slow     { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
+    @keyframes spin-slow-rev { from { transform: rotate(0deg);   } to { transform: rotate(-360deg); } }
+    @keyframes pulse-glow    { 0%,100% { opacity:0.5; transform:scale(1);    } 50% { opacity:1; transform:scale(1.15); } }
+    @keyframes icon-float    { 0%,100% { transform: translateY(0px);  } 50% { transform: translateY(-7px); } }
+    .ti-flutter  { animation-name: icon-float-center; }
+    .ti-graphql  { animation-name: icon-float-center; }
+    @keyframes icon-float-center { 0%,100%{ transform:translateX(-50%) translateY(0); } 50%{ transform:translateX(-50%) translateY(-7px); } }
+
+    @media (max-width: 960px) {
+      .hero-inner { flex-direction: column; align-items: center; text-align: center; }
+      .hero-text { max-width: 100%; }
+      .hero-cta { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-photo-wrap { width: 280px; height: 280px; }
+      .hero-photo { width: 160px; height: 160px; }
+      .ring-1 { width: 190px; height: 190px; } .ring-2 { width: 230px; height: 230px; } .ring-3 { width: 270px; height: 270px; }
+      .photo-glow { width: 160px; height: 160px; }
+      .ticon-badge { font-size: 0.65rem; padding: 4px 7px; }
+    }
+
+    /* SECTIONS */
+    section { position: relative; z-index: 1; padding: 6rem 10%; }
+    .section-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 1rem; }
+    .section-line { width: 50px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 3rem; }
+
+    /* ABOUT */
+    #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .about-text p strong { color: var(--white); }
+    .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+    .highlight-card { background: var(--navy-card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: transform 0.2s, border-color 0.2s; }
+    .highlight-card:hover { transform: translateX(6px); border-color: var(--teal); }
+    .highlight-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .highlight-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .highlight-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* STACK */
+    #stack { background: var(--navy-light); }
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .stack-category { background: var(--navy-card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.75rem; }
+    .stack-category h3 { font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 1.25rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .tech-tag { background: var(--teal-dim); border: 1px solid var(--border); color: var(--white); padding: 0.4rem 0.9rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; cursor: default; }
+    .tech-tag:hover { background: var(--teal); border-color: var(--teal); transform: translateY(-2px); }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+    .project-card { background: var(--navy-card); border: 1px solid var(--border); border-radius: 1.25rem; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; transition: all 0.3s; position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-light)); transform: scaleX(0); transition: transform 0.3s; }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--teal); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card.featured { border-color: rgba(29, 158, 117, 0.45); background: linear-gradient(135deg, var(--navy-card) 0%, rgba(29,158,117,0.06) 100%); }
+    .project-header { display: flex; align-items: center; gap: 1rem; }
+    .project-icon { width: 48px; height: 48px; background: var(--teal-dim); border: 1px solid var(--border); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .project-meta h3 { font-size: 1.1rem; font-weight: 700; }
+    .project-meta .badge { font-size: 0.75rem; color: var(--teal); background: var(--teal-dim); padding: 0.15rem 0.6rem; border-radius: 1rem; display: inline-block; margin-top: 0.2rem; }
+    .project-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .project-points { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .project-points li { font-size: 0.88rem; color: var(--muted); padding-left: 1.2rem; position: relative; }
+    .project-points li::before { content: '▹'; position: absolute; left: 0; color: var(--teal); }
+    .project-points li strong { color: var(--white); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .project-tag { background: rgba(255,255,255,0.05); color: var(--muted); padding: 0.25rem 0.65rem; border-radius: 1rem; font-size: 0.78rem; font-family: 'Consolas', monospace; }
+    .project-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--teal-light); font-size: 0.85rem; text-decoration: none; margin-top: 0.25rem; font-weight: 500; transition: gap 0.2s; }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--navy-light); }
+    .timeline { position: relative; display: flex; flex-direction: column; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--teal), transparent); }
+    .timeline-item { padding-left: 2.5rem; padding-bottom: 3rem; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -5px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); border: 2px solid var(--navy); box-shadow: 0 0 12px var(--teal); }
+    .timeline-period { font-size: 0.78rem; color: var(--teal); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .timeline-role { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; }
+    .timeline-company { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .timeline-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .timeline-points li { font-size: 0.9rem; color: var(--muted); padding-left: 1.2rem; position: relative; }
+    .timeline-points li::before { content: '◆'; position: absolute; left: 0; color: var(--teal); font-size: 0.55rem; top: 0.3rem; }
+    .timeline-points li strong { color: var(--white); }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+    .contact-box { max-width: 650px; margin: 0 auto; }
+    .contact-box p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2.5rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+    .contact-link { display: flex; align-items: center; gap: 0.6rem; background: var(--navy-card); border: 1px solid var(--border); color: var(--white); text-decoration: none; padding: 0.85rem 1.75rem; border-radius: 0.65rem; font-size: 0.95rem; font-weight: 500; transition: all 0.25s; }
+    .contact-link:hover { border-color: var(--teal); background: var(--teal-dim); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .contact-link svg { width: 20px; height: 20px; }
+
+    /* FOOTER */
+    footer { position: relative; z-index: 1; text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+    footer span { color: var(--teal); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      section { padding: 4rem 6%; }
+      #hero { padding: 0 6%; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MH.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:mirzahuzaifa138@gmail.com" class="btn btn-primary" style="padding:0.55rem 1.2rem;font-size:0.85rem;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+
+    <!-- LEFT: text -->
+    <div class="hero-text">
+      <div class="hero-tag">📍 Lahore, Pakistan · Available Worldwide</div>
+      <h1 class="hero-name">Muhammad<br /><span>Huzaifa</span></h1>
+      <p class="hero-role">
+        <strong>Flutter · Backend · AI Integration Engineer</strong><br />
+        2.5+ years building production mobile and backend systems at startups — from API design to App Store.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: photo with orbit -->
+    <div class="hero-photo-wrap">
+      <div class="photo-glow"></div>
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+      <div class="orbit-ring ring-3"></div>
+
+      <img class="hero-photo" src="assets/Pic.jpg" alt="Muhammad Huzaifa" />
+
+      <!-- Flutter -->
+      <div class="ticon ti-flutter">
+        <div class="ticon-badge">
+          <svg viewBox="0 0 24 24" fill="#54C5F8"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.37zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>
+          Flutter
+        </div>
+      </div>
+
+      <!-- Dart -->
+      <div class="ticon ti-dart">
+        <div class="ticon-badge">
+          <svg viewBox="0 0 24 24" fill="#00B4AB"><path d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.474a4.992 4.992 0 0 1-2.948-.948L0 17.895V4.421s.673-.579 1.579-.579c.789 0 2.526.263 2.526.263zm15.368 15.368L4.42 4.42s-1.842 1.789-1.842 3.684v9.473l4.737 4.737h12.158z"/></svg>
+          Dart
+        </div>
+      </div>
+
+      <!-- Firebase -->
+      <div class="ticon ti-firebase">
+        <div class="ticon-badge">
+          <svg viewBox="0 0 24 24" fill="#FFCA28"><path d="M3.89 15.672L6.255.461A.542.542 0 0 1 7.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 0 0-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 0 0 1.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 0 0-.96 0L3.53 17.984z"/></svg>
+          Firebase
+        </div>
+      </div>
+
+      <!-- GraphQL -->
+      <div class="ticon ti-graphql">
+        <div class="ticon-badge">
+          <svg viewBox="0 0 24 24" fill="#E10098"><path d="M12 0l11 6.5v13L12 24 1 19.5v-13zm0 2.31L3 7.21v9.58l9 4.9 9-4.9V7.21zM6.07 19.37l-.64-1.1 10.41-6.01.64 1.1zm10.41-14.74.64 1.1L6.71 11.74l-.64-1.1zM5.5 9.5h13v1.5h-13zm3.25-5.62 1.5-.87 4.5 7.8-1.5.87zm0 15.24-4.5-7.8 1.5-.87 4.5 7.8zM12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 1.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+          GraphQL
+        </div>
+      </div>
+
+      <!-- Spring Boot -->
+      <div class="ticon ti-spring">
+        <div class="ticon-badge">
+          <svg viewBox="0 0 24 24" fill="#6DB33F"><path d="M21.8537 1.4158a10.4504 10.4504 0 0 1-1.284 2.2848A11.9666 11.9666 0 0 0 12.2197 0C5.4678 0 0 5.4678 0 12.2197a12.2197 12.2197 0 0 0 12.2197 12.2197c5.9445 0 11.0141-4.2994 12.0516-10.1489a11.9509 11.9509 0 0 0-2.4176-12.9747zM10.5 16.7a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zm3.2-5.4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+          Spring
+        </div>
+      </div>
+
+      <!-- Docker -->
+      <div class="ticon ti-docker">
+        <div class="ticon-badge">
+          <svg viewBox="0 0 24 24" fill="#2496ED"><path d="M13.983 11.078h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 0 0 .186-.186V3.574a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 0 0 .186-.186V6.29a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 0 0 .184-.186V6.29a.185.185 0 0 0-.185-.185H8.1a.185.185 0 0 0-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 0 0 .185-.186V6.29a.185.185 0 0 0-.185-.185H5.136a.186.186 0 0 0-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.186.186 0 0 0-.186.185v1.888c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 0 0-.75.748 11.376 11.376 0 0 0 .692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 0 0 3.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>
+          Docker
+        </div>
+      </div>
+
+    </div><!-- end photo-wrap -->
+  </div><!-- end hero-inner -->
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">2.5+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">33K+</div>
+      <div class="stat-label">Locations in App I Built</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$10K+</div>
+      <div class="stat-label">Revenue in 3 Months</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Production Apps Shipped</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">Engineer. Builder. Problem Solver.</h2>
+  <div class="section-line"></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a <strong>Flutter & Backend engineer</strong> with 2.5+ years of experience building real products at startups — owning features <strong>end-to-end</strong>, from API contracts to polished mobile UI.
+      </p>
+      <p>
+        I've shipped apps that connect customers, contractors, and businesses across the US, built sports facility platforms with custom ranking engines, and published apps that generated <strong>$10,000+ in revenue within 3 months</strong>.
+      </p>
+      <p>
+        On the AI side: I've integrated <strong>Vision AI, ML Kit OCR, image segmentation, mask generation, and AI chat assistants</strong> into production apps — not as experiments, but as core product features.
+      </p>
+      <p>
+        The most underrated engineering skill isn't writing code — it's knowing what questions to ask <strong>before</strong> you start.
+      </p>
+    </div>
+    <div class="about-highlights reveal">
+      <div class="highlight-card">
+        <div class="highlight-icon">📱</div>
+        <div>
+          <h4>Mobile-First, Full-Stack Capable</h4>
+          <p>Flutter (iOS + Android) with production Firebase, Spring Boot, GraphQL & REST backends</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🤖</div>
+        <div>
+          <h4>AI Integration in Production</h4>
+          <p>Vision AI, ML Kit OCR, image segmentation, mask generation, and LLM-powered chat shipped to real users</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🏗️</div>
+        <div>
+          <h4>Architecture Owner</h4>
+          <p>Designed 19-module GraphQL backends, chose tech stacks, defined API contracts before implementation</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🚀</div>
+        <div>
+          <h4>Startup DNA</h4>
+          <p>Fast, iterative, product-thinking engineer — comfortable owning full features with minimal hand-holding</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="section-label">What I Work With</div>
+  <h2 class="section-title">Tech Stack</h2>
+  <div class="section-line"></div>
+  <div class="stack-grid reveal">
+    <div class="stack-category">
+      <h3>📱 Mobile</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">Flutter</span>
+        <span class="tech-tag">Dart</span>
+        <span class="tech-tag">BLoC / Cubit</span>
+        <span class="tech-tag">Provider</span>
+        <span class="tech-tag">GetX</span>
+        <span class="tech-tag">Go Router</span>
+        <span class="tech-tag">flutter_screenutil</span>
+        <span class="tech-tag">WebRTC</span>
+      </div>
+    </div>
+    <div class="stack-category">
+      <h3>⚙️ Backend & Database</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">Spring Boot</span>
+        <span class="tech-tag">GraphQL</span>
+        <span class="tech-tag">REST APIs</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">MongoDB</span>
+        <span class="tech-tag">Firebase</span>
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Docker</span>
+      </div>
+    </div>
+    <div class="stack-category">
+      <h3>🤖 AI / ML</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">Google ML Kit OCR</span>
+        <span class="tech-tag">Image Segmentation</span>
+        <span class="tech-tag">Mask Generation</span>
+        <span class="tech-tag">AI Chat Integration</span>
+        <span class="tech-tag">TensorFlow Lite</span>
+        <span class="tech-tag">Vision AI</span>
+      </div>
+    </div>
+    <div class="stack-category">
+      <h3>🛠️ Payments, Maps & Tools</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">Stripe API</span>
+        <span class="tech-tag">Google Maps SDK</span>
+        <span class="tech-tag">Geofencing</span>
+        <span class="tech-tag">FCM</span>
+        <span class="tech-tag">Hive / SQLite</span>
+        <span class="tech-tag">AWS S3</span>
+        <span class="tech-tag">GitHub Actions</span>
+        <span class="tech-tag">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've Shipped</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="section-line"></div>
+  <div class="projects-grid">
+
+    <!-- Elite Service Search - FEATURED -->
+    <div class="project-card featured reveal">
+      <div class="project-header">
+        <div class="project-icon">🏠</div>
+        <div class="project-meta">
+          <h3>Elite Service Search</h3>
+          <span class="badge">Live · eliteservicesearch.com</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        Mobile app for a US-based home services marketplace — connecting customers, contractors, and job seekers across America.
+      </p>
+      <ul class="project-points">
+        <li>Platform serves <strong>33,000+ locations</strong> across <strong>50+ service categories</strong> in the US</li>
+        <li><strong>6-step business registration wizard</strong> with BLoC state persistence + 40+ REST endpoints</li>
+        <li><strong>ML Kit OCR</strong> for auto-extracting invoice totals from photos using 9 regex patterns</li>
+        <li><strong>AI chat assistant</strong> for natural language service discovery</li>
+        <li><strong>Stripe KYC</strong> bank verification + wallet with real money movement</li>
+        <li>Google Maps business discovery, Hive offline caching, FCM push notifications</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Flutter</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">Firebase</span>
+        <span class="project-tag">ML Kit OCR</span>
+        <span class="project-tag">Stripe</span>
+        <span class="project-tag">Google Maps</span>
+        <span class="project-tag">AI Chat</span>
+      </div>
+      <a href="https://eliteservicesearch.com" target="_blank" class="project-link">Visit Website →</a>
+    </div>
+
+    <!-- Sports Facility Platform - NDA -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🏟️</div>
+        <div class="project-meta">
+          <h3>Sports Facility Platform</h3>
+          <span class="badge">Lead Engineer · NDA</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        End-to-end sports booking & facility management system — 2 Flutter apps + a full Spring Boot GraphQL backend, built from scratch.
+      </p>
+      <ul class="project-points">
+        <li><strong>2 Flutter apps</strong>: player-facing app + club management dashboard (iOS & Android)</li>
+        <li><strong>19-module Spring Boot GraphQL backend</strong> — designed & implemented all core modules</li>
+        <li><strong>ELO-based matchmaking</strong>: skill questionnaire → backend algorithm → opponent matching</li>
+        <li>Court booking engine with <strong>geofencing-based club discovery</strong> — book in under 3 taps</li>
+        <li>Stripe payments, PDF invoice generation, tournament bracket management</li>
+        <li>Deployed on cloud with Docker Compose; chose GraphQL over REST for nested relational queries</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Flutter</span>
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">GraphQL</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">MongoDB</span>
+        <span class="project-tag">Firebase</span>
+        <span class="project-tag">Docker</span>
+      </div>
+    </div>
+
+    <!-- AI Home Decor -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🛋️</div>
+        <div class="project-meta">
+          <h3>AI Home Decor App</h3>
+          <span class="badge">GoldFinch Games</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        AI-powered interior design app — users photograph a room and get a redesigned version in real time, no designer needed.
+      </p>
+      <ul class="project-points">
+        <li>Runs <strong>image segmentation</strong> to isolate surfaces in photographed rooms</li>
+        <li>Generates a <strong>pixel-precise mask</strong> over detected surfaces</li>
+        <li>Renders a redesigned scene with new materials or furniture in real time</li>
+        <li>Removes need for professional design software at early-stage home planning</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Flutter</span>
+        <span class="project-tag">Image Segmentation</span>
+        <span class="project-tag">Mask Generation</span>
+        <span class="project-tag">REST APIs</span>
+      </div>
+    </div>
+
+    <!-- ASMR App -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🎧</div>
+        <div class="project-meta">
+          <h3>ASMR Relaxation Apps</h3>
+          <span class="badge">GoldFinch Games · $10K+ Revenue</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        Published ASMR relaxation apps on <strong>Amazon Appstore</strong> for Android & Apple TV, generating $10,000+ in revenue within the first 3 months.
+      </p>
+      <ul class="project-points">
+        <li>Spatial audio controls with smooth Flutter animations across both platforms</li>
+        <li>Amazon Appstore In-App Purchases with subscription management</li>
+        <li>Apple TV native layout with dedicated Flutter TV UI</li>
+        <li>Established foothold in the wellness and sleep-aid market</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Flutter</span>
+        <span class="project-tag">Amazon Appstore</span>
+        <span class="project-tag">Apple TV</span>
+        <span class="project-tag">In-App Purchases</span>
+      </div>
+    </div>
+
+    <!-- UniAlert -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🔔</div>
+        <div class="project-meta">
+          <h3>UniAlert</h3>
+          <span class="badge">University Notification System</span>
+        </div>
+      </div>
+      <p class="project-desc">
+        Role-based notification platform for university stakeholders — students, faculty, and admin each see only what's relevant to their role.
+      </p>
+      <ul class="project-points">
+        <li>Emergency alerts and real-time group chat via Firebase FCM + Firestore</li>
+        <li>Secure role-verified communication — 3 distinct user roles</li>
+        <li>PHP backend APIs with Flutter frontend</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Flutter</span>
+        <span class="project-tag">Firebase Firestore</span>
+        <span class="project-tag">FCM</span>
+        <span class="project-tag">PHP APIs</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've Worked</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="section-line"></div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-period">Sept 2025 – Present</div>
+      <div class="timeline-role">Software Engineer</div>
+      <div class="timeline-company">Rugoria · Lahore, Pakistan</div>
+      <ul class="timeline-points">
+        <li>Leading end-to-end development of a <strong>sports facility management platform</strong> — 2 production Flutter apps (iOS & Android) consuming a shared Spring Boot GraphQL backend across 19 schema modules</li>
+        <li>Engineered a <strong>court-booking engine with geofencing-based club discovery</strong> — real-time location filtering, time-slot selection, dynamic pricing, and payment via GraphQL mutations in under 3 taps</li>
+        <li>Built an <strong>ELO-based matchmaking system</strong>: skill-assessment questionnaire → backend ELO algorithm → opponent matching for competitive fairness</li>
+        <li>Designed and implemented a <strong>19-module Spring Boot (Java 17) GraphQL backend</strong> — Statistics, Inventory, Employee, Billing, Court, Tournament, ELO Ranking, and more</li>
+        <li>Implemented layered auth: OTP email verification, <strong>Google Sign-In (OAuth2)</strong>, JWT secure storage, and role-based access for both players and club admins</li>
+        <li>Deployed backend on cloud with <strong>Docker Compose</strong>; drove architecture decisions and feature scope in Agile collaboration with stakeholders</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-period">Sept 2024 – Sept 2025</div>
+      <div class="timeline-role">Full Stack App Developer</div>
+      <div class="timeline-company">GoldFinch Games · Lahore, Pakistan</div>
+      <ul class="timeline-points">
+        <li>Published <strong>ASMR relaxation apps</strong> on Amazon Appstore (Android & Apple TV) — generated <strong>$10,000+ revenue in the first 3 months</strong> with spatial audio and smooth animations</li>
+        <li>Developed an <strong>AI-powered Home Decor app</strong>: image segmentation → pixel-precise mask generation → real-time redesigned room rendering — no designer required</li>
+        <li>Engineered a <strong>multi-platform social media content downloader</strong> and a WhatsApp Web client — session management, media extraction, and file-system storage</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-period">Sept 2023 – July 2024</div>
+      <div class="timeline-role">Flutter Developer</div>
+      <div class="timeline-company">HibaLogics · Lahore, Pakistan</div>
+      <ul class="timeline-points">
+        <li>Built the mobile app for <strong>Elite Service Search</strong> — a US-based home services marketplace serving <strong>33,000+ locations</strong> across 50+ categories; integrated ML Kit OCR, AI chat, Stripe KYC, and Google Maps</li>
+        <li>Engineered a <strong>6-step business registration wizard</strong> with BLoC state persistence backed by 40+ REST endpoints — replacing manual quote collection with automated lead matching</li>
+        <li>Integrated <strong>Firebase Firestore, Cloud Messaging, and Auth</strong> across 5+ client apps with real-time data sync and multi-role authentication</li>
+        <li>Built a <strong>geofencing-based employee field-tracking module</strong> with offline SQLite capability — reduced manual check-in errors for field workforce clients</li>
+        <li>Developed <strong>PDF receipt and QR Code generators</strong> for an MEP services booking app with real-time Google Maps tracking and barcode scanning</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <div class="section-label">Let's Talk</div>
+    <h2 class="section-title">Open to Opportunities</h2>
+    <div class="section-line" style="margin:1rem auto 2rem;"></div>
+    <p>
+      I'm looking for <strong>senior Flutter, full-stack, or AI engineering roles</strong> where engineering depth matters. If that sounds like your team — let's connect.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:mirzahuzaifa138@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        mirzahuzaifa138@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/m-huzaifa-developer/" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/huzaifamirza0" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <span>Muhammad Huzaifa</span> · 2025</p>
+</footer>
+
+<script>
+  // PARTICLE BACKGROUND
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function createParticles() {
+    particles = [];
+    const count = Math.floor((window.innerWidth * window.innerHeight) / 18000);
+    for (let i = 0; i < count; i++) {
+      particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.5 + 0.3, dx: (Math.random() - 0.5) * 0.25, dy: (Math.random() - 0.5) * 0.25, alpha: Math.random() * 0.5 + 0.1 });
+    }
+  }
+  createParticles();
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(29, 158, 117, ${p.alpha})`; ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background = window.scrollY > 50 ? 'rgba(13,27,42,0.98)' : 'rgba(13,27,42,0.85)';
+  });
+</script>
+</body>
+</html>
