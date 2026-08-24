@@ -1,513 +1,689 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Muhammad Huzaifa — Flutter & Backend Engineer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Huzaifa — Flutter Engineer</title>
+<meta name="description" content="Flutter Engineer and Open-Source Package Author — production-grade mobile apps, Lahore, Pakistan.">
+<meta name="theme-color" content="#0b0f17">
+
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#FAFAF7;
-    --paper-2:#F1F0EA;
-    --card:#FFFFFF;
-    --ink:#14181A;
-    --ink-dim:#5C6560;
-    --ink-faint:#94998F;
-    --line:#E2E0D8;
-    --line-strong:#CBC8BC;
-    --accent:#2F6F5E;
-    --accent-soft:rgba(47,111,94,0.09);
-    --accent-line:rgba(47,111,94,0.35);
-    --amber:#B9762F;
-    --display:'Space Grotesk', sans-serif;
-    --sans:'Inter', system-ui, sans-serif;
-    --mono:'JetBrains Mono', Consolas, monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  a{color:inherit;}
-  ::selection{background:var(--accent-soft);color:var(--ink);}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Devicon for Skills Icons -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
-  /* ===== NAV ===== */
-  nav{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    display:flex;justify-content:space-between;align-items:center;
-    padding:1.1rem 6%;
-    background:rgba(250,250,247,0.88);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-logo{font-family:var(--mono);font-size:.92rem;font-weight:600;color:var(--ink);}
-  .nav-logo span{color:var(--accent);}
-  .nav-links{display:flex;gap:2.1rem;list-style:none;font-family:var(--mono);}
-  .nav-links a{color:var(--ink-dim);text-decoration:none;font-size:.78rem;letter-spacing:.3px;transition:color .2s;}
-  .nav-links a:hover{color:var(--accent);}
-  .btn{
-    padding:.62rem 1.3rem;border-radius:.35rem;font-size:.78rem;font-weight:600;
-    cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
-    font-family:var(--mono);transition:all .2s;
-  }
-  .btn-primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink);}
-  .btn-primary:hover{background:var(--accent);border-color:var(--accent);}
-  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--line-strong);}
-  .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
-
-  section{position:relative;padding:6.5rem 10%;}
-  .eyebrow{
-    font-family:var(--mono);font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;
-    color:var(--amber);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;
-  }
-  .eyebrow::before{content:'';width:14px;height:1px;background:var(--amber);}
-  .section-title{font-family:var(--display);font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:600;margin-bottom:2.6rem;letter-spacing:-.5px;}
-
-  /* ===== HERO ===== */
-  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 10% 4rem;}
-  .registry-tag{
-    font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);
-    display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.6rem;
-  }
-  .registry-tag .live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.2s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:.35;}50%{opacity:1;}}
-  @media (prefers-reduced-motion:reduce){.live-dot,.blink,.reveal{animation:none !important;transition:none !important;}}
-
-  .hero-name{
-    font-family:var(--display);font-weight:700;letter-spacing:-2px;line-height:.98;
-    font-size:clamp(2.8rem,7vw,5.2rem);
-  }
-  .hero-name .last{color:var(--accent);}
-  .hero-sub{
-    font-family:var(--mono);font-size:clamp(.95rem,1.6vw,1.15rem);color:var(--ink-dim);
-    margin-top:1.1rem;max-width:560px;
-  }
-
-  .terminal{
-    margin-top:2.4rem;background:var(--ink);border-radius:.6rem;padding:1.4rem 1.6rem;
-    max-width:640px;font-family:var(--mono);font-size:.86rem;color:#D8DED9;
-    box-shadow:0 20px 50px -20px rgba(20,24,26,.35);
-  }
-  .terminal .dots{display:flex;gap:.4rem;margin-bottom:1rem;}
-  .terminal .dots span{width:9px;height:9px;border-radius:50%;background:#3A423E;}
-  .terminal .line{margin-bottom:.35rem;}
-  .terminal .prompt{color:var(--accent);}
-  .terminal .out{color:var(--ink-faint);}
-  .terminal .white{color:#F2F3F0;}
-  .blink{display:inline-block;width:7px;height:1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s step-end infinite;margin-left:2px;}
-  @keyframes blink{50%{opacity:0;}}
-
-  .hero-cta{display:flex;gap:.9rem;margin-top:2.2rem;flex-wrap:wrap;}
-
-  .stat-row{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    margin-top:3.4rem;border:1px solid var(--line);border-radius:.6rem;overflow:hidden;max-width:640px;
-  }
-  .stat-item{padding:1.1rem 1rem;border-right:1px solid var(--line);background:var(--card);}
-  .stat-item:last-child{border-right:none;}
-  .stat-num{font-family:var(--display);font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1;}
-  .stat-label{font-size:.7rem;color:var(--ink-faint);margin-top:.4rem;font-family:var(--mono);}
-
-  @media(max-width:720px){
-    .stat-row{grid-template-columns:repeat(2,1fr);}
-    .stat-item:nth-child(2){border-right:none;}
-  }
-
-  /* ===== STACK (spec sheet) ===== */
-  #stack{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .skills-list{display:flex;flex-direction:column;}
-  .skill-row{
-    display:grid;grid-template-columns:200px 1fr;gap:2.5rem;
-    padding:2rem 0;border-bottom:1px solid var(--line);
-  }
-  .skill-row:last-child{border-bottom:none;}
-  .skill-row-head{display:flex;flex-direction:column;gap:.5rem;}
-  .skill-index{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:1px;}
-  .skill-row-head h3{font-family:var(--display);font-size:1.15rem;font-weight:600;}
-  .skill-row-head p{font-size:.82rem;color:var(--ink-faint);line-height:1.5;}
-  .skill-tags{display:flex;flex-wrap:wrap;gap:.6rem;align-content:flex-start;}
-  .skill-tag{
-    font-family:var(--sans);font-size:.87rem;font-weight:500;color:var(--ink);
-    background:var(--card);border:1px solid var(--line-strong);padding:.5rem .95rem;border-radius:.4rem;
-    position:relative;transition:border-color .2s, transform .2s;
-  }
-  .skill-tag::before{
-    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:.4rem 0 0 .4rem;
-    background:var(--accent);opacity:0;transition:opacity .2s;
-  }
-  .skill-tag:hover{border-color:var(--accent-line);transform:translateY(-1px);}
-  .skill-tag:hover::before{opacity:1;}
-
-  @media(max-width:720px){
-    .skill-row{grid-template-columns:1fr;gap:1rem;}
-  }
-
-  /* ===== CHANGELOG ===== */
-  .changelog{display:flex;flex-direction:column;}
-  .cl-entry{
-    border-left:1.5px solid var(--line-strong);padding-left:2rem;padding-bottom:3.2rem;position:relative;
-  }
-  .cl-entry:last-child{padding-bottom:0;}
-  .cl-entry::before{
-    content:'';position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;
-    background:var(--paper);border:2px solid var(--accent);
-  }
-  .cl-version{
-    font-family:var(--mono);font-size:.78rem;color:var(--accent);background:var(--accent-soft);
-    padding:.2rem .6rem;border-radius:.3rem;display:inline-block;margin-bottom:.7rem;font-weight:600;
-  }
-  .cl-title{font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:.15rem;}
-  .cl-meta{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-bottom:1.1rem;}
-  .cl-group{margin-bottom:.8rem;}
-  .cl-group-label{
-    font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;
-    color:var(--ink-faint);margin-bottom:.5rem;
-  }
-  .cl-group ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
-  .cl-group li{font-size:.92rem;color:var(--ink-dim);padding-left:1.15rem;position:relative;}
-  .cl-group li::before{content:'+';position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-weight:700;}
-  .cl-group.fixed li::before{content:'✓';}
-  .cl-group li strong{color:var(--ink);font-weight:600;}
-  .cl-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
-  .cl-tag{font-family:var(--mono);background:var(--paper-2);border:1px solid var(--line);color:var(--ink-dim);padding:.2rem .6rem;border-radius:.3rem;font-size:.72rem;}
-
-  /* ===== PACKAGES ===== */
-  #packages{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem;}
-  .pkg-card{
-    background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.8rem;
-    display:flex;flex-direction:column;gap:1rem;transition:border-color .2s, transform .2s;
-  }
-  .pkg-card:hover{border-color:var(--accent-line);transform:translateY(-3px);}
-  .pkg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
-  .pkg-name{font-family:var(--mono);font-weight:700;font-size:1.02rem;}
-  .pkg-score{
-    font-family:var(--mono);font-size:.72rem;background:var(--accent-soft);color:var(--accent);
-    padding:.25rem .55rem;border-radius:.3rem;white-space:nowrap;font-weight:600;
-  }
-  .pkg-desc{font-size:.9rem;color:var(--ink-dim);}
-  .pkg-links{display:flex;gap:1.1rem;margin-top:.2rem;}
-  .pkg-links a{font-family:var(--mono);font-size:.78rem;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;}
-  .pkg-links a:hover{text-decoration:underline;}
-
-  /* ===== CONTACT ===== */
-  #contact{text-align:center;}
-  .contact-box{max-width:600px;margin:0 auto;}
-  .contact-box p{color:var(--ink-dim);font-size:1.02rem;margin-bottom:2.2rem;}
-  .contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
-  .contact-link{
-    font-family:var(--mono);display:flex;align-items:center;gap:.55rem;background:var(--card);
-    border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:.75rem 1.4rem;border-radius:.5rem;
-    font-size:.83rem;transition:all .2s;
-  }
-  .contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
-  .contact-link svg{width:17px;height:17px;}
-
-  footer{text-align:center;padding:2rem;border-top:1px solid var(--line);color:var(--ink-faint);font-size:.78rem;font-family:var(--mono);}
-  footer span{color:var(--accent);}
-
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease, transform .55s ease;}
-  .reveal.visible{opacity:1;transform:translateY(0);}
-
-  @media(max-width:768px){
-    nav{padding:1rem 5%;} .nav-links{display:none;}
-    section{padding:4.5rem 6%;} #hero{padding:110px 6% 3rem;}
-    .yaml-card{padding:1.4rem;font-size:.78rem;}
-  }
-</style>
+<!-- Styles -->
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<nav>
-  <div class="nav-logo">huzaifa<span>.dev</span></div>
-  <ul class="nav-links">
-    <li><a href="#stack">dependencies</a></li>
-    <li><a href="#changelog">changelog</a></li>
-    <li><a href="#packages">packages</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-  <a href="mailto:mirzahuzaifa138@gmail.com" class="btn btn-primary">contact()</a>
+<!-- ========== AMBIENT BACKGROUND ========== -->
+<div class="ambient-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+
+<!-- ========== CURSOR GLOW ========== -->
+<div class="cursor-glow"></div>
+
+<!-- ============================================
+     CMD+K COMMAND PALETTE
+     ============================================ -->
+<div class="cmd-overlay"></div>
+<div class="cmd-palette">
+  <div class="cmd-search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input class="cmd-input" type="text" placeholder="Type a command or search..." autocomplete="off" spellcheck="false">
+    <kbd>ESC</kbd>
+  </div>
+  <div class="cmd-results">
+    <button class="cmd-item" data-action="#hero">
+      <span class="cmd-icon">🏠</span>
+      <span class="cmd-label">Go to Home</span>
+    </button>
+    <button class="cmd-item" data-action="#about">
+      <span class="cmd-icon">👤</span>
+      <span class="cmd-label">Go to About</span>
+    </button>
+    <button class="cmd-item" data-action="#showcase">
+      <span class="cmd-icon">🎬</span>
+      <span class="cmd-label">Go to Showcase</span>
+    </button>
+    <button class="cmd-item" data-action="#work">
+      <span class="cmd-icon">💼</span>
+      <span class="cmd-label">Go to Projects</span>
+    </button>
+    <button class="cmd-item" data-action="#experience">
+      <span class="cmd-icon">📋</span>
+      <span class="cmd-label">Go to Experience</span>
+    </button>
+    <button class="cmd-item" data-action="#skills">
+      <span class="cmd-icon">⚡</span>
+      <span class="cmd-label">Go to Skills</span>
+    </button>
+    <button class="cmd-item" data-action="#opensource">
+      <span class="cmd-icon">📦</span>
+      <span class="cmd-label">Go to Open Source</span>
+    </button>
+    <button class="cmd-item" data-action="#contact">
+      <span class="cmd-icon">✉️</span>
+      <span class="cmd-label">Go to Contact</span>
+    </button>
+    <button class="cmd-item" data-action="copy-email">
+      <span class="cmd-icon">📋</span>
+      <span class="cmd-label">Copy email address</span>
+      <span class="cmd-shortcut">mirzahuzaifa138@gmail.com</span>
+    </button>
+    <button class="cmd-item" data-action="mailto">
+      <span class="cmd-icon">📧</span>
+      <span class="cmd-label">Send email</span>
+    </button>
+    <button class="cmd-item" data-action="https://www.linkedin.com/in/m-huzaifa-developer/">
+      <span class="cmd-icon">🔗</span>
+      <span class="cmd-label">Open LinkedIn</span>
+    </button>
+    <button class="cmd-item" data-action="https://github.com/huzaifamirza0">
+      <span class="cmd-icon">🐙</span>
+      <span class="cmd-label">Open GitHub</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================
+     MAIN CONTENT
+     ============================================ -->
+<!-- ========== TOP NAVBAR ========== -->
+<header class="top-nav">
+  <div class="wrap top-nav-inner">
+    <a href="#" class="logo">Muhammad <span class="accent">Huzaifa</span></a>
+    <div class="top-nav-links">
+      <a href="#about" class="magnetic">About</a>
+      <a href="#work" class="magnetic">Work</a>
+      <a href="#experience" class="magnetic">Experience</a>
+      <a href="mailto:mirzahuzaifa138@gmail.com" class="btn btn-primary btn-sm magnetic" style="padding: 8px 16px; font-size: 13px;">Let's Talk</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Available for new roles
+          </div>
+          <h1 class="hero-title">I build mobile apps<br>people actually <span class="accent">use</span>.</h1>
+          <p class="hero-desc">Muhammad Huzaifa &mdash; Flutter Engineer with 3+ years shipping production apps end-to-end, from architecture to the App Store and Play Store.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary magnetic" href="mailto:mirzahuzaifa138@gmail.com">Get in touch &rarr;</a>
+            <a class="btn btn-ghost magnetic" href="#work">See my work</a>
+            <a class="btn btn-ghost magnetic cmd-trigger" href="#" onclick="event.preventDefault()">
+              <kbd>⌘K</kbd>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-wrap" style="width: 240px; height: 240px; margin: 0 auto; box-shadow: 0 0 60px rgba(99,102,241,0.3); border: 4px solid var(--accent);">
+            <img src="assets/Pic.jpg" alt="Muhammad Huzaifa" width="240" height="240" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BENTO GRID — About & Stats ========== -->
+  <section class="bento-section" id="about">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="eyebrow">About</span>
+        <h2 class="section-title">At a glance</h2>
+      </div>
+      <div class="bento-grid">
+
+        <!-- About Card (wide) -->
+        <div class="bento-item bento-about span-2">
+          <h3>What I do</h3>
+          <p>
+            I&rsquo;m a Flutter engineer based in <strong>Lahore, Pakistan</strong>. I take mobile apps from the first architecture decision through to a live App Store and Play Store release &mdash; for startups, an international client (US), and a games studio. I work across the full stack: <strong>Flutter &middot; Spring Boot &middot; GraphQL &middot; Firebase</strong>, and I&rsquo;ve shipped on Android, iOS, Apple TV, and macOS. I also publish <strong>open-source developer tools</strong> used by other Flutter engineers, each scoring 160/160 on pub.dev.
+          </p>
+        </div>
+
+        <!-- Stat: Years -->
+        <div class="bento-item bento-stat">
+          <div><span class="stat-number" data-count="3">0</span><span class="stat-suffix">+</span></div>
+          <div class="stat-label">Years of experience</div>
+        </div>
+
+        <!-- Stat: Apps -->
+        <div class="bento-item bento-stat">
+          <div><span class="stat-number" data-count="10">0</span><span class="stat-suffix">+</span></div>
+          <div class="stat-label">Production apps shipped</div>
+        </div>
+
+        <!-- Tech Stack Marquee (wide) -->
+        <div class="bento-item bento-tech span-2">
+          <h4>Tech Stack</h4>
+          <div class="tech-marquee">
+            <div class="tech-track">
+              <div class="tech-item">🐦 Flutter</div>
+              <div class="tech-item">🎯 Dart</div>
+              <div class="tech-item">🔥 Firebase</div>
+              <div class="tech-item">🍃 Spring Boot</div>
+              <div class="tech-item">◈ GraphQL</div>
+              <div class="tech-item">🐘 PostgreSQL</div>
+              <div class="tech-item">🐳 Docker</div>
+              <div class="tech-item">☁️ AWS S3</div>
+              <div class="tech-item">💳 Stripe</div>
+              <div class="tech-item">🗺️ Google Maps</div>
+              <div class="tech-item">📹 WebRTC</div>
+              <div class="tech-item">🤖 ML Kit</div>
+              <div class="tech-item">🧠 LLM APIs</div>
+              <div class="tech-item">🍎 SwiftUI</div>
+              <!-- Duplicated for seamless loop -->
+              <div class="tech-item">🐦 Flutter</div>
+              <div class="tech-item">🎯 Dart</div>
+              <div class="tech-item">🔥 Firebase</div>
+              <div class="tech-item">🍃 Spring Boot</div>
+              <div class="tech-item">◈ GraphQL</div>
+              <div class="tech-item">🐘 PostgreSQL</div>
+              <div class="tech-item">🐳 Docker</div>
+              <div class="tech-item">☁️ AWS S3</div>
+              <div class="tech-item">💳 Stripe</div>
+              <div class="tech-item">🗺️ Google Maps</div>
+              <div class="tech-item">📹 WebRTC</div>
+              <div class="tech-item">🤖 ML Kit</div>
+              <div class="tech-item">🧠 LLM APIs</div>
+              <div class="tech-item">🍎 SwiftUI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat: Locations -->
+        <div class="bento-item bento-stat">
+          <div><span class="stat-number" data-count="33">0</span><span class="stat-suffix">K+</span></div>
+          <div class="stat-label">Locations served (US)</div>
+        </div>
+
+        <!-- Location -->
+        <div class="bento-item bento-location">
+          <span class="location-icon">📍</span>
+          <div class="loc-title">Lahore, Pakistan</div>
+          <div class="loc-sub">Open to remote</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== SKILLS ========== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="eyebrow">Skills</span>
+        <h2 class="section-title">Tools &amp; technologies</h2>
+      </div>
+      <div class="skill-grid">
+
+        <div class="skill-group reveal">
+          <h4>Mobile &amp; Languages</h4>
+          <div class="pill-row">
+            <span class="pill"><i class="devicon-flutter-plain colored"></i> Flutter</span>
+            <span class="pill"><i class="devicon-dart-plain colored"></i> Dart</span>
+            <span class="pill"><i class="devicon-android-plain colored"></i> Android</span>
+            <span class="pill"><i class="devicon-apple-original"></i> iOS</span>
+            <span class="pill"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
+            <span class="pill"><i class="devicon-swift-plain colored"></i> Swift / SwiftUI</span>
+            <span class="pill"><i class="devicon-apple-original"></i> Apple TV</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h4>Architecture &amp; State</h4>
+          <div class="pill-row">
+            <span class="pill">Clean Architecture</span>
+            <span class="pill">MVVM</span>
+            <span class="pill">BLoC</span>
+            <span class="pill">Riverpod</span>
+            <span class="pill">GetX</span>
+            <span class="pill">Provider</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h4>Backend &amp; Data</h4>
+          <div class="pill-row">
+            <span class="pill"><i class="devicon-spring-original colored"></i> Spring Boot</span>
+            <span class="pill"><i class="devicon-graphql-plain colored"></i> GraphQL</span>
+            <span class="pill"><i class="devicon-network-plain"></i> REST APIs</span>
+            <span class="pill"><i class="devicon-firebase-plain colored"></i> Firebase</span>
+            <span class="pill"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
+            <span class="pill"><i class="devicon-sqlite-plain colored"></i> SQLite / Hive</span>
+            <span class="pill"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> AWS S3</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h4>Integrations, AI &amp; DevOps</h4>
+          <div class="pill-row">
+            <span class="pill">Stripe</span>
+            <span class="pill">Google Maps</span>
+            <span class="pill">WebRTC</span>
+            <span class="pill">Agora</span>
+            <span class="pill">FFmpeg</span>
+            <span class="pill">ML Kit</span>
+            <span class="pill"><i class="devicon-docker-plain colored"></i> Docker</span>
+            <span class="pill"><i class="devicon-githubactions-plain"></i> GitHub Actions</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VIDEO SHOWCASE ========== -->
+  <section id="showcase">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="eyebrow">Showcase</span>
+        <h2 class="section-title">App walkthrough &mdash; UniAlert</h2>
+      </div>
+      <p class="section-sub reveal">A campus safety platform with role-based emergency alerts, live location sharing, incident recording, and direct messaging &mdash; built with Flutter and Firebase.</p>
+      <div class="video-showcase reveal">
+        <video id="showcaseVideo" playsinline controls preload="metadata" muted>
+          <source src="assets/UniAlert.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="video-caption reveal">&#9650; UniAlert &mdash; Final Year Project demo &middot; Flutter + Firebase</p>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED PROJECTS ========== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="eyebrow">Work</span>
+        <h2 class="section-title">Featured projects</h2>
+      </div>
+      <p class="section-sub reveal">Four apps spanning marketplaces, sports tech, campus safety, and media &mdash; each shipped end-to-end.</p>
+
+      <div class="projects-stack">
+
+        <!-- Project 0: E-Commerce App -->
+        <div class="project-card reveal">
+          <div class="project-visual wide">
+            <div class="carousel">
+              <div class="carousel-inner">
+                <img src="assets/ecommerce/1.png" alt="E-Commerce Slide 1">
+                <img src="assets/ecommerce/2.png" alt="E-Commerce Slide 2">
+                <img src="assets/ecommerce/3.png" alt="E-Commerce Slide 3">
+                <img src="assets/ecommerce/4.png" alt="E-Commerce Slide 4">
+              </div>
+              <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">E-Commerce App Design</h3>
+            <p class="project-desc">A comprehensive e-commerce mobile application layout showcasing intuitive product catalogs, cart management, and a secure multi-step checkout process designed to maximize conversions.</p>
+            <div class="project-tags">
+              <span class="tag">UI/UX Design</span>
+              <span class="tag">Prototyping</span>
+              <span class="tag">Mobile Layout</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 1: LocalServe -->
+        <div class="project-card">
+          <div class="project-visual wide">
+            <div class="carousel">
+              <div class="carousel-inner">
+                <img src="assets/localservice/1.png" alt="LocalServe Slide 1">
+                <img src="assets/localservice/2.png" alt="LocalServe Slide 2">
+                <img src="assets/localservice/3.png" alt="LocalServe Slide 3">
+                <img src="assets/localservice/4.png" alt="LocalServe Slide 4">
+                <img src="assets/localservice/5.png" alt="LocalServe Slide 5">
+                <img src="assets/localservice/6.png" alt="LocalServe Slide 6">
+              </div>
+              <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">LocalServe</h3>
+            <p class="project-desc">A US home-services marketplace spanning <b>33,000+ locations</b> across 50+ categories. 6-step business onboarding, ML Kit OCR invoice scanning, Stripe KYC, and an AI chat assistant for natural-language service discovery.</p>
+            <div class="project-tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Stripe</span>
+              <span class="tag">Google Maps</span>
+              <span class="tag">ML Kit</span>
+              <span class="tag">LLM API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Playdel -->
+        <div class="project-card">
+          <div class="project-visual wide">
+            <div class="carousel">
+              <div class="carousel-inner">
+                <img src="assets/playdel/1.png" alt="Playdel Slide 1">
+                <img src="assets/playdel/2.png" alt="Playdel Slide 2">
+                <img src="assets/playdel/3.png" alt="Playdel Slide 3">
+              </div>
+              <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Playdel</h3>
+            <p class="project-desc">Sports-facility platform with Player and Business apps. ELO-based matchmaking, geofencing court discovery, tournament management, PDF invoices, and analytics dashboards. API latency cut from <b>11 s &rarr; 780 ms</b>.</p>
+            <div class="project-tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">GraphQL</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">AWS S3</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: GoldFinch Media Suite -->
+        <div class="project-card">
+          <div class="project-visual wide">
+            <div class="carousel">
+              <div class="carousel-inner">
+                <img src="assets/goldfinch/1.png" alt="GoldFinch Slide 1">
+                <img src="assets/goldfinch/2.png" alt="GoldFinch Slide 2">
+                <img src="assets/goldfinch/3.png" alt="GoldFinch Slide 3">
+              </div>
+              <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">GoldFinch Media Suite</h3>
+            <p class="project-desc">10+ published apps across Google Play, App Store, and Amazon Appstore. ASMR relaxation apps earned <b>$10K+ revenue</b> in 3 months. Includes a WebRTC video-caster, AI home-d&eacute;cor visualiser, and media downloader.</p>
+            <div class="project-tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">SwiftUI</span>
+              <span class="tag">WebRTC</span>
+              <span class="tag">FFmpeg</span>
+              <span class="tag">ML Kit</span>
+              <span class="tag">Apple TV</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: UniAlert -->
+        <div class="project-card">
+          <div class="project-visual wide">
+            <div class="carousel" style="display: flex; align-items: center; justify-content: center; background: #000;">
+              <video src="assets/UniAlert.mp4" autoplay loop muted playsinline style="width: 100%; aspect-ratio: 16/9; object-fit: cover;"></video>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">UniAlert</h3>
+            <p class="project-desc">Role-based campus safety platform &mdash; real-time emergency alerts, live location sharing, incident recording, direct messaging, and course management for students and staff at the University of Narowal.</p>
+            <div class="project-tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Firestore</span>
+              <span class="tag">FCM</span>
+              <span class="tag">Push Notifications</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#showcase">Watch demo &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="eyebrow">Experience</span>
+        <h2 class="section-title">Where I&rsquo;ve worked</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-role">Software Engineer &mdash; Rugoria</div>
+            <div class="tl-meta">Sept 2025 &mdash; Present &middot; Lahore, Pakistan</div>
+            <ul class="tl-bullets">
+              <li>Led two production Flutter apps (Player + Business) for a sports-facility platform &mdash; <b>15+ business-critical features</b> on a shared 19-module Spring Boot GraphQL backend.</li>
+              <li>Eliminated the GraphQL N+1 problem via batched fetching and optimized Hibernate strategies &mdash; API latency dropped from <b>11,000 ms &rarr; 780 ms</b>.</li>
+              <li>Built offline-first sync with Hive, cutting unnecessary API calls by <b>40%</b>. Features include ELO matchmaking, geofencing court discovery, PDF invoices, dynamic pricing, and discount campaigns.</li>
+              <li>Layered security: JWT, Google OAuth, OTP, RBAC, and Android Keystore. AWS S3 media; backend on Docker Compose.</li>
+            </ul>
+            <div class="tl-tags">
+              <span class="tl-tag">flutter</span>
+              <span class="tl-tag">spring-boot</span>
+              <span class="tl-tag">graphql</span>
+              <span class="tl-tag">postgresql</span>
+              <span class="tl-tag">aws-s3</span>
+              <span class="tl-tag">docker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-role">Freelance Flutter Engineer (Remote) &mdash; HibaLogics</div>
+            <div class="tl-meta">Oct 2025 &mdash; Mar 2026 &middot; Lahore, Pakistan &middot; Concurrent with full-time</div>
+            <ul class="tl-bullets">
+              <li>Built a US home-services marketplace covering <b>33,000+ locations</b> across 50+ categories.</li>
+              <li>6-step business onboarding wizard backed by 40+ REST endpoints. <b>ML Kit OCR</b> invoice scanning, <b>Stripe KYC</b> bank verification, secure document processing.</li>
+              <li><b>AI chat assistant</b> (LLM APIs) for natural-language service discovery and in-app actions. Google Maps location services and Hive offline caching.</li>
+            </ul>
+            <div class="tl-tags">
+              <span class="tl-tag">flutter</span>
+              <span class="tl-tag">rest</span>
+              <span class="tl-tag">stripe</span>
+              <span class="tl-tag">llm</span>
+              <span class="tl-tag">google-maps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-role">Full Stack Application Developer &mdash; GoldFinch Games</div>
+            <div class="tl-meta">Sept 2024 &mdash; Sept 2025 &middot; Lahore, Pakistan</div>
+            <ul class="tl-bullets">
+              <li>Published <b>10+ apps</b> to Google Play, App Store, and Amazon Appstore &mdash; Android, Apple TV, macOS &mdash; owning full architecture, testing, and release.</li>
+              <li>ASMR relaxation apps with native SwiftUI on Apple TV/macOS generated <b>$10,000+ revenue</b> in the first three months.</li>
+              <li>Real-time video-casting app: <b>WebRTC</b> P2P streaming + <b>FFmpeg</b> adaptive compression by device capability + ExoPlayer/Chewie cross-platform playback.</li>
+              <li>AI home-d&eacute;cor app: image segmentation + pixel-precise mask generation for real-time room redesign.</li>
+            </ul>
+            <div class="tl-tags">
+              <span class="tl-tag">flutter</span>
+              <span class="tl-tag">swiftui</span>
+              <span class="tl-tag">webrtc</span>
+              <span class="tl-tag">ffmpeg</span>
+              <span class="tl-tag">ml-kit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-role">Flutter Developer &mdash; HibaLogics</div>
+            <div class="tl-meta">Sept 2023 &mdash; Sept 2024 &middot; Lahore, Pakistan</div>
+            <ul class="tl-bullets">
+              <li>Integrated real-time audio/video calling via <b>Agora SDK</b> and <b>WebRTC</b> across multiple production apps.</li>
+              <li>Geofencing-based employee field-tracking module with offline SQLite support, eliminating manual check-in errors.</li>
+              <li>Firebase Auth, Firestore, and FCM integrated across 5+ client apps. Clean Architecture with BLoC, Provider, and GetX within Agile sprints.</li>
+            </ul>
+            <div class="tl-tags">
+              <span class="tl-tag">flutter</span>
+              <span class="tl-tag">agora</span>
+              <span class="tl-tag">firebase</span>
+              <span class="tl-tag">sqlite</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ========== OPEN SOURCE ========== -->
+  <section id="opensource">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="eyebrow">Open Source</span>
+        <h2 class="section-title">Packages I maintain</h2>
+      </div>
+      <p class="section-sub reveal">Three MIT-licensed tools on pub.dev, used by Flutter developers worldwide.</p>
+
+      <div class="packages-list">
+
+        <div class="pkg-card reveal">
+          <div class="pkg-info">
+            <div class="pkg-name">flutter_architect</div>
+            <div class="pkg-desc">CLI to scaffold production-ready Flutter apps with Clean Architecture or MVVM, flavors, localization, CI/CD, and feature generators built in.</div>
+          </div>
+          <div class="pkg-right">
+            <div class="pkg-stats">
+              <div class="pkg-metric"><b>241</b> downloads</div>
+              <div class="pkg-badge">✓ 160 pub points</div>
+            </div>
+            <a class="pkg-link" href="https://pub.dev/packages/flutter_architect" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+        </div>
+
+        <div class="pkg-card reveal">
+          <div class="pkg-info">
+            <div class="pkg-name">flutter_release_checker</div>
+            <div class="pkg-desc">Audits a Flutter app&rsquo;s store-readiness before submission and reports a Production Ready Score &mdash; catches common gotchas before reviewers do.</div>
+          </div>
+          <div class="pkg-right">
+            <div class="pkg-stats">
+              <div class="pkg-metric"><b>120</b> downloads</div>
+              <div class="pkg-badge">✓ 150 pub points</div>
+            </div>
+            <a class="pkg-link" href="https://pub.dev/packages/flutter_release_checker" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+        </div>
+
+        <div class="pkg-card reveal">
+          <div class="pkg-info">
+            <div class="pkg-name">flutter_health_guard</div>
+            <div class="pkg-desc">In-app health monitoring &mdash; crash reporting, lifecycle tracking, startup performance, and network inspection with a draggable in-app overlay. No backend required.</div>
+          </div>
+          <div class="pkg-right">
+            <div class="pkg-stats">
+              <div class="pkg-metric"><b>92</b> downloads</div>
+              <div class="pkg-badge">✓ 160 pub points</div>
+            </div>
+            <a class="pkg-link" href="https://pub.dev/packages/flutter_health_guard" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT FOOTER ========== -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow reveal">Contact</span>
+        <h2 class="section-title reveal">Let&rsquo;s build something together</h2>
+      </div>
+      <p class="section-sub reveal" style="text-align:center; margin:12px auto 36px;">Open to Flutter and mobile engineering roles &mdash; I usually reply within a day.</p>
+      <div class="contact-links reveal">
+        <a class="btn btn-primary magnetic" href="mailto:mirzahuzaifa138@gmail.com">Email me &rarr;</a>
+        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/m-huzaifa-developer/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost magnetic" href="https://github.com/huzaifamirza0" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="foot-info reveal">Lahore, Pakistan &nbsp;&middot;&nbsp; mirzahuzaifa138@gmail.com &nbsp;&middot;&nbsp; +92 322 5624350</div>
+      <div class="foot-copy reveal">&copy; 2026 Muhammad Huzaifa &middot; Built with Flutter-brain energy, shipped as HTML &middot; Press <kbd>⌘K</kbd> to navigate</div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- ============================================
+     FLOATING DOCK NAVIGATION
+     ============================================ -->
+<nav class="dock">
+  <div class="dock-inner">
+    <a class="dock-item active" href="#hero" data-section="hero">
+      <span>🏠</span>
+      <span class="dock-tooltip">Home</span>
+    </a>
+    <a class="dock-item" href="#about" data-section="about">
+      <span>👤</span>
+      <span class="dock-tooltip">About</span>
+    </a>
+    <a class="dock-item" href="#showcase" data-section="showcase">
+      <span>🎬</span>
+      <span class="dock-tooltip">Showcase</span>
+    </a>
+    <a class="dock-item" href="#work" data-section="work">
+      <span>💼</span>
+      <span class="dock-tooltip">Projects</span>
+    </a>
+    <a class="dock-item" href="#experience" data-section="experience">
+      <span>📋</span>
+      <span class="dock-tooltip">Experience</span>
+    </a>
+    <a class="dock-item" href="#skills" data-section="skills">
+      <span>⚡</span>
+      <span class="dock-tooltip">Skills</span>
+    </a>
+    <a class="dock-item" href="#opensource" data-section="opensource">
+      <span>📦</span>
+      <span class="dock-tooltip">Packages</span>
+    </a>
+    <a class="dock-item" href="#contact" data-section="contact">
+      <span>✉️</span>
+      <span class="dock-tooltip">Contact</span>
+    </a>
+  </div>
 </nav>
 
-<section id="hero">
-  <div class="registry-tag"><span class="live-dot"></span>actively maintained · available for freelance & full-time</div>
-  <h1 class="hero-name">Muhammad<br/><span class="last">Huzaifa</span></h1>
-  <p class="hero-sub">Flutter engineer & backend architect — I own the whole schema, not just the screens. Spring Boot, GraphQL, Firebase, and 3+ years shipping to production.</p>
+<!-- Lenis smooth scroll (optional enhancement) -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"
+        onerror="console.warn('Lenis CDN unavailable — using native scroll')"></script>
+<script src="js/main.js"></script>
 
-  <div class="terminal">
-    <div class="dots"><span></span><span></span><span></span></div>
-    <div class="line"><span class="prompt">$</span> <span class="white">whoami --engineer</span></div>
-    <div class="line out">→ Flutter + Spring Boot (Java 17) + GraphQL</div>
-    <div class="line out">→ 10+ apps shipped · 33,000+ locations served</div>
-    <div class="line out">→ 2 open-source packages · 160/160 pub score</div>
-    <div class="line"><span class="prompt">$</span> <span class="blink"></span></div>
-  </div>
-
-  <div class="hero-cta">
-    <a href="#changelog" class="btn btn-primary">view_changelog →</a>
-    <a href="#contact" class="btn btn-outline">get_in_touch</a>
-  </div>
-
-  <div class="stat-row">
-    <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">years exp</div></div>
-    <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">apps shipped</div></div>
-    <div class="stat-item"><div class="stat-num">33K+</div><div class="stat-label">locations served</div></div>
-    <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">packages published</div></div>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="eyebrow">capabilities</div>
-  <h2 class="section-title">What I work with</h2>
-  <div class="skills-list">
-
-    <div class="skill-row reveal">
-      <div class="skill-row-head">
-        <span class="skill-index">01 / MOBILE</span>
-        <h3>Mobile</h3>
-        <p>Building the app itself — screens, state, native iOS/Android/TV.</p>
-      </div>
-      <div class="skill-tags">
-        <span class="skill-tag">Flutter</span><span class="skill-tag">Dart</span>
-        <span class="skill-tag">SwiftUI</span><span class="skill-tag">BLoC</span>
-        <span class="skill-tag">Provider</span><span class="skill-tag">GetX</span>
-      </div>
-    </div>
-
-    <div class="skill-row reveal">
-      <div class="skill-row-head">
-        <span class="skill-index">02 / BACKEND</span>
-        <h3>Backend</h3>
-        <p>The server and database behind the app, not just the frontend.</p>
-      </div>
-      <div class="skill-tags">
-        <span class="skill-tag">Spring Boot (Java 17)</span><span class="skill-tag">GraphQL</span>
-        <span class="skill-tag">REST APIs</span><span class="skill-tag">PostgreSQL</span>
-        <span class="skill-tag">Firebase</span><span class="skill-tag">Docker</span>
-      </div>
-    </div>
-
-    <div class="skill-row reveal">
-      <div class="skill-row-head">
-        <span class="skill-index">03 / LIVE</span>
-        <h3>Real-Time & Media</h3>
-        <p>Live video, calling, and streaming features.</p>
-      </div>
-      <div class="skill-tags">
-        <span class="skill-tag">WebRTC</span><span class="skill-tag">Agora</span>
-        <span class="skill-tag">FFmpeg</span><span class="skill-tag">ExoPlayer</span>
-      </div>
-    </div>
-
-    <div class="skill-row reveal">
-      <div class="skill-row-head">
-        <span class="skill-index">04 / AI</span>
-        <h3>AI in Production</h3>
-        <p>Real, shipped AI features — not side experiments.</p>
-      </div>
-      <div class="skill-tags">
-        <span class="skill-tag">ML Kit OCR</span><span class="skill-tag">Image Segmentation</span>
-        <span class="skill-tag">LLM Chat Integration</span>
-      </div>
-    </div>
-
-    <div class="skill-row reveal">
-      <div class="skill-row-head">
-        <span class="skill-index">05 / COMMERCE</span>
-        <h3>Payments & Location</h3>
-        <p>Handling money and maps safely and accurately.</p>
-      </div>
-      <div class="skill-tags">
-        <span class="skill-tag">Stripe</span><span class="skill-tag">Google Maps SDK</span>
-        <span class="skill-tag">Geofencing</span>
-      </div>
-    </div>
-
-    <div class="skill-row reveal">
-      <div class="skill-row-head">
-        <span class="skill-index">06 / TOOLS</span>
-        <h3>Tools</h3>
-        <p>How I keep code organized, tested, and shipping smoothly.</p>
-      </div>
-      <div class="skill-tags">
-        <span class="skill-tag">Git</span><span class="skill-tag">GitHub Actions (CI/CD)</span>
-        <span class="skill-tag">Hive / SQLite</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="changelog">
-  <div class="eyebrow">changelog</div>
-  <h2 class="section-title">Where I've shipped</h2>
-  <div class="changelog">
-
-    <div class="cl-entry reveal">
-      <span class="cl-version">v4.0.0</span>
-      <div class="cl-title">Rugoria — Software Engineer</div>
-      <div class="cl-meta">Sept 2025 – Present · Lahore, PK</div>
-      <div class="cl-group">
-        <div class="cl-group-label">Added</div>
-        <ul>
-          <li><strong>Sports facility platform:</strong> 2 Flutter apps (Player + Business) for Android & iOS, 15+ business-critical features, built on a shared 19-module Spring Boot GraphQL backend</li>
-          <li><strong>ELO-based matchmaking</strong> — onboarding questionnaire scores players, backend pairs similarly-rated opponents</li>
-          <li>Geofencing-based club discovery, court booking, tournament management, inventory management, employee attendance, billing, analytics dashboards, PDF invoice generation, dynamic pricing, and discount campaigns</li>
-          <li><strong>Layered security:</strong> JWT authentication, Google OAuth, OTP verification, role-based access control, and Android Keystore for secure credential storage</li>
-          <li>Firebase Cloud Messaging push notifications + <strong>offline-first sync with Hive</strong>, cutting unnecessary API calls by <strong>40%</strong></li>
-          <li>AWS S3 media storage; backend deployed via Docker Compose</li>
-          <li>Unit, widget, and integration tests across critical modules; active in architecture discussions, code reviews, and CI/CD pipelines</li>
-        </ul>
-      </div>
-      <div class="cl-group fixed">
-        <div class="cl-group-label">Fixed</div>
-        <ul>
-          <li>Eliminated the GraphQL N+1 query problem — <strong>O(N) → O(1)</strong> via batched fetching and optimized Hibernate strategies, cutting critical API latency from <strong>11,000ms to 780ms</strong></li>
-        </ul>
-      </div>
-      <div class="cl-tags"><span class="cl-tag">flutter</span><span class="cl-tag">spring-boot</span><span class="cl-tag">graphql</span><span class="cl-tag">postgresql</span><span class="cl-tag">aws-s3</span><span class="cl-tag">jwt</span></div>
-    </div>
-
-    <div class="cl-entry reveal">
-      <span class="cl-version">v3.1.0</span>
-      <div class="cl-title">Elite Service Search — Freelance Engineer</div>
-      <div class="cl-meta">Oct 2025 – Mar 2026 · Remote (US client), concurrent with full-time role</div>
-      <div class="cl-group">
-        <div class="cl-group-label">Added</div>
-        <ul>
-          <li>Mobile app for a US home services marketplace — <strong>33,000+ locations</strong> across <strong>50+ categories</strong>, with scalable search, discovery, and booking</li>
-          <li>6-step business onboarding wizard with business profile management, backed by 40+ REST endpoints</li>
-          <li><strong>ML Kit OCR</strong> invoice scanning + <strong>Stripe KYC</strong> bank verification and secure document processing</li>
-          <li><strong>AI-powered chat assistant</strong> (LLM APIs) for natural-language service discovery and in-app actions</li>
-          <li>Google Maps location services, Firebase Cloud Messaging, Hive offline caching, and real-time business communication</li>
-        </ul>
-      </div>
-      <div class="cl-tags"><span class="cl-tag">flutter</span><span class="cl-tag">rest</span><span class="cl-tag">stripe</span><span class="cl-tag">llm</span><span class="cl-tag">google-maps</span></div>
-    </div>
-
-    <div class="cl-entry reveal">
-      <span class="cl-version">v2.4.0</span>
-      <div class="cl-title">GoldFinch Games — Full Stack Application Developer</div>
-      <div class="cl-meta">Sept 2024 – Sept 2025 · Lahore, PK</div>
-      <div class="cl-group">
-        <div class="cl-group-label">Added</div>
-        <ul>
-          <li>Published <strong>10+ apps</strong> across Google Play, App Store, and Amazon Appstore — Android, Apple TV, macOS — owning full architecture, testing, and release</li>
-          <li>ASMR relaxation apps generating <strong>$10,000+ revenue</strong> in the first 3 months, with native SwiftUI on Apple TV/macOS, spatial audio, and optimized playback/onboarding</li>
-          <li>Real-time video casting app — <strong>WebRTC</strong> peer-to-peer streaming + <strong>FFmpeg</strong> adaptive compression by device capability + ExoPlayer/Chewie cross-platform playback</li>
-          <li>AI home décor app — image segmentation + pixel-precise mask generation, redesigns a room in real time</li>
-          <li>Cross-platform media downloader with efficient file-system handling, and a WhatsApp Web companion app with secure session management and media extraction</li>
-        </ul>
-      </div>
-      <div class="cl-tags"><span class="cl-tag">flutter</span><span class="cl-tag">swiftui</span><span class="cl-tag">webrtc</span><span class="cl-tag">ml</span><span class="cl-tag">ffmpeg</span></div>
-    </div>
-
-    <div class="cl-entry reveal">
-      <span class="cl-version">v1.0.0</span>
-      <div class="cl-title">HibaLogics — Flutter Developer</div>
-      <div class="cl-meta">Sept 2023 – Sept 2024 · Lahore, PK</div>
-      <div class="cl-group">
-        <div class="cl-group-label">Added</div>
-        <ul>
-          <li>Real-time audio/video calling via <strong>Agora SDK</strong> and <strong>WebRTC</strong> across production apps</li>
-          <li>Firebase Authentication, Firestore, and Cloud Messaging integrated across 5+ client apps</li>
-          <li>Geofencing-based employee field-tracking module with offline SQLite support, eliminating manual check-in errors</li>
-          <li>QR code and barcode scanning, PDF receipt generation, Google Maps integration, and push notifications across multiple apps</li>
-          <li>Applied Clean Architecture with BLoC, Provider, and GetX — chosen per feature complexity; worked within Agile sprints (planning, estimation, code reviews)</li>
-        </ul>
-      </div>
-      <div class="cl-tags"><span class="cl-tag">flutter</span><span class="cl-tag">agora</span><span class="cl-tag">firebase</span><span class="cl-tag">sqlite</span></div>
-    </div>
-
-    <div class="cl-entry reveal">
-      <span class="cl-version">v0.1.0</span>
-      <div class="cl-title">UniAlert — Final Year Project</div>
-      <div class="cl-meta">University of Narowal · personal / unreleased</div>
-      <div class="cl-group">
-        <div class="cl-group-label">Added</div>
-        <ul>
-          <li>Role-based campus safety platform — emergency alerts, live location, incident recording, direct messaging</li>
-        </ul>
-      </div>
-      <div class="cl-tags"><span class="cl-tag">flutter</span><span class="cl-tag">firestore</span></div>
-    </div>
-
-  </div>
-</section>
-
-<section id="packages">
-  <div class="eyebrow">pub.dev</div>
-  <h2 class="section-title">Published packages</h2>
-  <div class="pkg-grid">
-
-    <div class="pkg-card reveal">
-      <div class="pkg-head">
-        <span class="pkg-name">flutter_architect</span>
-        <span class="pkg-score">160/160 pts</span>
-      </div>
-      <p class="pkg-desc">CLI to scaffold production-ready Flutter apps with Clean Architecture or MVVM, flavors, localization, CI/CD, and feature generators.</p>
-      <div class="pkg-links">
-        <a href="https://pub.dev/packages/flutter_architect" target="_blank">→ pub.dev</a>
-        <a href="https://github.com/huzaifamirza0/flutter_architect" target="_blank">→ GitHub</a>
-      </div>
-    </div>
-
-    <div class="pkg-card reveal">
-      <div class="pkg-head">
-        <span class="pkg-name">flutter_health_guard</span>
-        <span class="pkg-score">160/160 pts</span>
-      </div>
-      <p class="pkg-desc">In-app health monitoring — crash reporting, lifecycle tracking, startup performance, and network inspection, with a draggable in-app report overlay. No backend required.</p>
-      <div class="pkg-links">
-        <a href="https://pub.dev/packages/flutter_health_guard" target="_blank">→ pub.dev</a>
-        <a href="https://github.com/huzaifamirza0/flutter_health_guard" target="_blank">→ GitHub</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="contact">
-  <div class="contact-box">
-    <div class="eyebrow" style="justify-content:center;">get_in_touch</div>
-    <h2 class="section-title">Open to opportunities</h2>
-    <p>Looking for <strong>Flutter and mobile engineering roles</strong>, or freelance/contract work where ownership and depth matter.</p>
-    <div class="contact-links">
-      <a href="mailto:mirzahuzaifa138@gmail.com" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        mirzahuzaifa138@gmail.com
-      </a>
-      <a href="https://www.linkedin.com/in/m-huzaifa-developer/" target="_blank" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/huzaifamirza0" target="_blank" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        GitHub
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer><p>built with Flutter-brain energy, shipped as HTML — <span>© 2026 Muhammad Huzaifa</span></p></footer>
-
-<script>
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries)=>{
-    entries.forEach((entry,i)=>{
-      if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*70);observer.unobserve(entry.target);}
-    });
-  },{threshold:0.1});
-  reveals.forEach(el=>observer.observe(el));
-
-  window.addEventListener('scroll',()=>{
-    document.querySelector('nav').style.background = window.scrollY>50 ? 'rgba(250,250,247,0.97)' : 'rgba(250,250,247,0.88)';
-  });
-</script>
 </body>
 </html>
